@@ -1,0 +1,23 @@
+name: BattlePass
+version: '${version}'
+main: dev.franprz.battlepass.BattlePassPlugin
+api-version: '1.21'
+description: Season-based battle pass with missions, XP, free/premium reward tracks and an AI-editable config.
+author: FranprzDev
+website: https://github.com/FranprzDev/battlepass-ai
+softdepend: [Vault, LuckPerms]
+commands:
+  battlepass:
+    description: Open the battle pass menu and manage seasons.
+    usage: /battlepass help
+    aliases: [bp, pass]
+permissions:
+  battlepass.use:
+    description: Open the battle pass menu and claim rewards.
+    default: true
+  battlepass.premium:
+    description: Unlocks the premium reward track when premium.require-permission is true.
+    default: false
+  battlepass.admin:
+    description: Manage seasons, XP, levels and reload the config.
+    default: op

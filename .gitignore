@@ -1,0 +1,24 @@
+# Java / Gradle
+plugin/build/
+plugin/.gradle/
+plugin/.gradle-test-kit/
+*.class
+*.jar
+!plugin/gradle/wrapper/gradle-wrapper.jar
+
+# Node / MCP
+mcp/node_modules/
+mcp/dist/
+npm-debug.log*
+
+# Local servers and runtime data
+testserver/
+run/
+*.db
+*.db-journal
+
+# OS / editors
+.DS_Store
+.idea/
+*.iml
+.vscode/

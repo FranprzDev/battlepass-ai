@@ -1,0 +1,195 @@
+# ============================================================================
+#  Season file - read by the plugin, written by the MCP server.
+#
+#  Mission types:  BLOCK_BREAK, BLOCK_PLACE, MOB_KILL, FISH_CATCH, CRAFT,
+#                 SMELT, PLAY_TIME (minutes), ENCHANT, TAME, BREED
+#  Reset periods:  DAILY, WEEKLY, SEASONAL
+#  Reward types:   ITEM, COMMAND, PERMISSION, MONEY
+#
+#  `targets` narrows a mission to specific materials or entity types.
+#  Reward commands may use {player}.
+# ============================================================================
+
+id: season-1
+name: "&6Emberfall"
+description: "The first season: mine, hunt, fish and grind your way up the pass."
+starts: 2026-12-01T00:00:00Z
+ends: 2027-02-01T00:00:00Z
+
+missions:
+  - id: daily_mine_64
+    name: "&eStonebreaker"
+    description: "Mine 64 stone blocks"
+    type: BLOCK_BREAK
+    reset: DAILY
+    amount: 64
+    xp: 250
+    targets: [STONE, COBBLESTONE, DEEPSLATE, ANDESITE, DIORITE, GRANITE]
+
+  - id: daily_hunt_15
+    name: "&cMonster Hunter"
+    description: "Kill 15 hostile mobs"
+    type: MOB_KILL
+    reset: DAILY
+    amount: 15
+    xp: 200
+
+  - id: daily_fish_5
+    name: "&bPatient Angler"
+    description: "Catch 5 fish"
+    type: FISH_CATCH
+    reset: DAILY
+    amount: 5
+    xp: 300
+
+  - id: weekly_playtime_120
+    name: "&bDedicated"
+    description: "Play for 2 hours"
+    type: PLAY_TIME
+    reset: WEEKLY
+    amount: 120
+    xp: 900
+
+  - id: weekly_craft_50
+    name: "&6Artisan"
+    description: "Craft 50 items"
+    type: CRAFT
+    reset: WEEKLY
+    amount: 50
+    xp: 700
+
+  - id: season_hunt_100
+    name: "&4Season of Blood"
+    description: "Kill 100 hostile mobs this season"
+    type: MOB_KILL
+    reset: SEASONAL
+    amount: 100
+    xp: 2500
+
+  - id: season_fish_100
+    name: "&3Master Angler"
+    description: "Catch 100 fish this season"
+    type: FISH_CATCH
+    reset: SEASONAL
+    amount: 100
+    xp: 2000
+
+  - id: season_smelt_256
+    name: "&7Foundry"
+    description: "Smelt 256 items this season"
+    type: SMELT
+    reset: SEASONAL
+    amount: 256
+    xp: 1500
+
+rewards:
+  free:
+    "1":
+      - type: ITEM
+        material: BREAD
+        amount: 8
+    "2":
+      - type: ITEM
+        material: IRON_INGOT
+        amount: 8
+    "3":
+      - type: COMMAND
+        command: "give {player} experience_bottle 8"
+        as: CONSOLE
+    "4":
+      - type: ITEM
+        material: GOLDEN_APPLE
+        amount: 2
+    "5":
+      - type: ITEM
+        material: DIAMOND
+        amount: 4
+    "6":
+      - type: COMMAND
+        command: "give {player} ender_pearl 4"
+        as: CONSOLE
+    "7":
+      - type: ITEM
+        material: EXPERIENCE_BOTTLE
+        amount: 16
+    "8":
+      - type: ITEM
+        material: ANVIL
+        amount: 1
+    "9":
+      - type: ITEM
+        material: DIAMOND_SWORD
+        amount: 1
+    "10":
+      - type: ITEM
+        material: NETHERITE_SCRAP
+        amount: 2
+    "15":
+      - type: ITEM
+        material: ELYTRA
+        amount: 1
+    "20":
+      - type: ITEM
+        material: NETHERITE_INGOT
+        amount: 1
+    "25":
+      - type: COMMAND
+        command: "give {player} netherite_upgrade_smithing_template 1"
+        as: CONSOLE
+    "30":
+      - type: COMMAND
+        command: "give {player} nether_star 1"
+        as: CONSOLE
+
+  premium:
+    "1":
+      - type: MONEY
+        amount: 250
+    "2":
+      - type: MONEY
+        amount: 500
+    "3":
+      - type: PERMISSION
+        permission: battlepass.cosmetic.ember
+        duration-days: 30
+    "4":
+      - type: ITEM
+        material: DIAMOND
+        amount: 8
+    "5":
+      - type: MONEY
+        amount: 1000
+    "6":
+      - type: ITEM
+        material: SHULKER_BOX
+        amount: 1
+    "7":
+      - type: MONEY
+        amount: 1500
+    "8":
+      - type: PERMISSION
+        permission: battlepass.cosmetic.ember.plus
+        duration-days: 30
+    "9":
+      - type: ITEM
+        material: NETHERITE_INGOT
+        amount: 2
+    "10":
+      - type: MONEY
+        amount: 2500
+    "15":
+      - type: ITEM
+        material: ELYTRA
+        amount: 1
+      - type: MONEY
+        amount: 5000
+    "20":
+      - type: PERMISSION
+        permission: battlepass.cosmetic.flamewreath
+    "25":
+      - type: MONEY
+        amount: 10000
+    "30":
+      - type: COMMAND
+        command: "give {player} netherite_chestplate 1"
+        as: CONSOLE

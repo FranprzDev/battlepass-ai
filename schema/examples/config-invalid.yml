@@ -1,0 +1,9 @@
+# Deliberately broken config: storage type and level curve are both wrong.
+storage:
+  type: postgres
+  save-interval-seconds: 1
+leveling:
+  formula: banana
+  base-xp: 0
+  growth: 0.5
+  max-level: 1

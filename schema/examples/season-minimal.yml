@@ -1,0 +1,15 @@
+# Smallest season that is still valid. Both the plugin and the MCP server accept this.
+id: season-minimal
+name: "Minimal"
+missions:
+  - id: daily_break_1
+    type: BLOCK_BREAK
+    reset: DAILY
+    amount: 1
+    xp: 10
+rewards:
+  free:
+    "1":
+      - type: ITEM
+        material: DIRT
+        amount: 1

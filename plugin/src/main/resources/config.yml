@@ -1,0 +1,103 @@
+# ============================================================================
+#  BattlePass - config.yml
+#
+#  This file is read by the plugin and written by the MCP server in mcp/.
+#  Edit it by hand or ask your AI to change it; either way `/bp admin reload`
+#  applies the change without a restart.
+# ============================================================================
+
+storage:
+  # yaml  = one file per player under playerdata/ (easy to read and back up)
+  # sqlite = one database file, better once you have hundreds of players
+  type: yaml
+  sqlite-file: battlepass.db
+  # How often dirty progress is written to disk, in seconds.
+  save-interval-seconds: 300
+
+season:
+  # Which file in seasons/ is the running season.
+  active: season-1
+  directory: seasons
+  # Create seasons/<active>.yml from a starter template when it is missing.
+  auto-create-if-missing: true
+
+leveling:
+  # exponential: base-xp * growth^(level-1)     linear: base-xp + linear-increment*(level-1)
+  formula: exponential
+  base-xp: 1000
+  growth: 1.15
+  linear-increment: 750
+  max-level: 50
+
+xp:
+  actions:
+    block-break:
+      enabled: true
+      xp: 1
+      cooldown-seconds: 0
+      targets: []          # material names; empty = every block
+    block-place:
+      enabled: false
+      xp: 1
+      cooldown-seconds: 0
+      targets: []
+    mob-kill:
+      enabled: true
+      xp: 5
+      cooldown-seconds: 0
+      targets: []          # entity types; empty = every mob
+      hostile-only: true
+    fish-catch:
+      enabled: true
+      xp: 8
+      cooldown-seconds: 0
+    craft:
+      enabled: true
+      xp: 2
+      cooldown-seconds: 0
+      targets: []
+    smelt:
+      enabled: true
+      xp: 1
+      cooldown-seconds: 0
+      targets: []
+    playtime:
+      enabled: true
+      xp-per-minute: 2
+  multipliers:
+    global: 1.0
+    # The highest matching permission wins.
+    permissions:
+      battlepass.multiplier.vip: 1.25
+      battlepass.multiplier.mvp: 1.5
+
+premium:
+  # false: the premium track is unlocked by the stored per-player flag OR the permission
+  # true:  only the permission counts (use this when a rank plugin sells the pass)
+  require-permission: false
+  permission: battlepass.premium
+
+gui:
+  title: "&8Battle Pass &7- {season}"
+  rows: 6
+  fill-material: GRAY_STAINED_GLASS_PANE
+
+claim:
+  broadcast: false
+
+# Every message supports & colour codes and {placeholders}.
+messages:
+  prefix: "&8[&6BattlePass&8] &r"
+  level-up: "&6&lLEVEL UP &r&7You reached level &e{level}&7."
+  mission-complete: "&aMission complete &8- &f{mission} &8(&e+{xp} XP&8)"
+  reward-claimed: "&aClaimed level &e{level} &arewards ({track})."
+  already-claimed: "&cYou already claimed that level."
+  level-locked: "&cYou need level &e{level} &cfirst."
+  premium-locked: "&cThe premium track is locked for you."
+  no-rewards: "&cThat level has no rewards configured."
+  reward-unavailable: "&cThis reward needs an economy or permission plugin that is not installed. Ask an admin."
+  reload-ok: "&aReloaded &7({missions} missions, {rewards} rewards, season {season})."
+  reload-failed: "&cReload failed, keeping the previous config: &7{errors}"
+  validate-ok: "&aConfig looks valid. &7{season}: {missions} missions, {rewards} rewards."
+  validate-issues: "&cValidation found problems: &7{issues}"
+  no-season: "&cNo active season is loaded. Check the console."

@@ -1,0 +1,37 @@
+# Shaped exactly like the output of the MCP server's create_season / upsert_mission tools.
+# Used by both test suites so the writer and the reader cannot drift apart.
+id: season-ai
+name: "AI Season"
+description: "Generated through the MCP server"
+starts: 2026-12-01T00:00:00Z
+ends: 2027-01-01T00:00:00Z
+missions:
+  - id: daily_mine_32
+    name: "&eDig"
+    description: "Mine 32 blocks"
+    type: BLOCK_BREAK
+    reset: DAILY
+    amount: 32
+    xp: 120
+    targets:
+      - STONE
+      - COBBLESTONE
+  - id: weekly_boss_5
+    name: "&cHunter"
+    type: MOB_KILL
+    reset: WEEKLY
+    amount: 5
+    xp: 400
+rewards:
+  free:
+    "2":
+      - type: ITEM
+        material: DIAMOND
+        amount: 2
+  premium:
+    "2":
+      - type: MONEY
+        amount: 100
+      - type: COMMAND
+        command: "give {player} golden_apple 1"
+        as: CONSOLE

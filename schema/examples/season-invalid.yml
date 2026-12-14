@@ -1,0 +1,31 @@
+# Deliberately broken: every entry here should be reported as an error.
+id: Bad Id!
+name: "Broken"
+missions:
+  - id: ok_mission
+    type: BLOCK_BREAK
+    reset: DAILY
+    amount: 5
+    xp: 10
+  - id: ok_mission
+    type: NOT_A_TYPE
+    reset: SOMETIMES
+    amount: 0
+    xp: -5
+  - id: ok_mission
+    type: CRAFT
+    reset: WEEKLY
+    amount: 3
+    xp: 5
+rewards:
+  free:
+    "0":
+      - type: ITEM
+        material: DIRT
+        amount: 1
+    "1":
+      - type: WAT
+    not-a-level:
+      - type: ITEM
+        material: DIAMOND
+        amount: 1
