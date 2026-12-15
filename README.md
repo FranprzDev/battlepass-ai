@@ -33,6 +33,32 @@ a file that would not load.
 | MCP server: 14 tools, validation before every write, atomic writes with `.bak` | works |
 | Unit tests: plugin parsers, level curve, both storages; MCP validation and protocol | 18 + 13 tests green |
 | Verified on a real Paper 1.21.4 server | plugin loads, commands run, SQLite and YAML both start clean |
+| Verified in the GUI with a real client (mineflayer, same protocol as vanilla) | `/bp` opens a 54 slot chest, buttons on their slots, claims executed, premium locked for a normal player, progress survived a restart |
+
+## GUI, checked against a real client
+
+A bot joined a live Paper server and read the inventory the server sends (the same packets a vanilla
+client draws). What it saw:
+
+| Slot | Item | Name in the packet | State |
+| --- | --- | --- | --- |
+| 4 | player head | `FranBot` (gold) with level, XP bar and missions in the lore | info |
+| 20 | writable book | `Missions` (yellow), lore "Daily, weekly and seasonal missions." | opens the mission list |
+| 22 | chest | `Free rewards` (gold), lore "Claim your free track rewards." | opens the free track |
+| 24 | ender chest | `Premium rewards` | opens the premium track |
+| 40 | barrier | `Close` | closes |
+| 49 | nether star | season name, id and end date | info |
+| rest | gray stained glass pane | blank | filler, clicks cancelled |
+
+Clicking a level claimed it: "Claimed level 2 rewards (free)" and the iron ingots appeared in the
+bot's inventory; level 3, a console command reward, reported "Claimed level 3 rewards (free)".
+A normal player on the premium track got "The premium track is locked for you."
+
+After stopping and restarting the server, the bot reconnected and the same clicks answered "You
+already claimed that level", so progress and claims survive a restart.
+
+There is no pixel screenshot in this README yet: a bot reads the inventory but does not render it.
+That needs the vanilla client under a virtual display, which is not wired up here.
 
 ## What is not done yet
 
@@ -51,8 +77,10 @@ These are the honest gaps, in the order they matter for selling it:
 - **No season rollover automation.** Ending a season is `season create` + `season activate`; old
   progress stays in storage, keyed by season, but nothing archives or reports it.
 - **MCP server has no HTTP transport and no auth.** It speaks stdio only, so it is local by design.
-- **No GUI test coverage.** Menus are exercised by hand on a real client; the automated tests cover
-  parsing, level math, storage and the MCP layer.
+- **No pixel screenshot of the GUI.** The menu is verified by reading the inventory packets from a
+  real client (table above), not by rendering it.
+- **No automated GUI test.** The bot run above is a manual script (`scripts/gui-check.mjs` style),
+  not part of `./gradlew build`.
 
 ## Requirements
 

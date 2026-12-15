@@ -11,9 +11,11 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -73,6 +75,29 @@ public final class SqliteStorage implements Storage {
             statement.executeUpdate(CREATE_PROGRESS);
             statement.executeUpdate(CREATE_MISSIONS);
             statement.executeUpdate("PRAGMA journal_mode=WAL");
+        }
+        migrate();
+    }
+
+    /**
+     * Brings a database created by an older build up to the current columns.
+     *
+     * <p>{@code claimed_premium} was added after 0.1.0 shipped; a server that ran the first build
+     * keeps its table, so the column has to be added in place instead of assuming a fresh file.</p>
+     */
+    private void migrate() throws SQLException {
+        Set<String> columns = new HashSet<>();
+        try (Statement statement = connection.createStatement();
+             ResultSet rows = statement.executeQuery("PRAGMA table_info(bp_progress)")) {
+            while (rows.next()) {
+                columns.add(rows.getString("name"));
+            }
+        }
+        if (!columns.contains("claimed_premium")) {
+            try (Statement statement = connection.createStatement()) {
+                statement.executeUpdate("ALTER TABLE bp_progress ADD COLUMN claimed_premium TEXT NOT NULL DEFAULT ''");
+            }
+            logger.info("SQLite: added the claimed_premium column to an existing database");
         }
     }
 
