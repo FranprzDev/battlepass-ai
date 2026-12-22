@@ -140,6 +140,21 @@ test('set_leveling and set_level_rewards round-trip', () => {
   assert.equal(hasErrors(validateSeason(ws.seasonJson('season-1'))), false);
 });
 
+test('add_reward creates the rewards list for a level that has none', () => {
+  const ws = makeWorkspace();
+  const result = addReward(ws, { track: 'free', level: 50, reward: { type: 'ITEM', material: 'apple', amount: 3 } });
+  assert.equal(result.ok, true, JSON.stringify(result));
+  const season = ws.seasonJson('season-1');
+  assert.deepEqual(season.rewards.free['50'], [{ type: 'ITEM', material: 'APPLE', amount: 3 }]);
+  assert.equal(hasErrors(validateSeason(season)), false);
+
+  const second = addReward(ws, { track: 'premium', level: 47, reward: { type: 'MONEY', amount: 250 } });
+  assert.equal(second.ok, true, JSON.stringify(second));
+  const after = ws.seasonJson('season-1');
+  assert.deepEqual(after.rewards.premium['47'], [{ type: 'MONEY', amount: 250 }]);
+  assert.equal(hasErrors(validateSeason(after)), false);
+});
+
 test('add_reward appends, delete_reward removes by index', () => {
   const ws = makeWorkspace();
   assert.equal(addReward(ws, { track: 'free', level: 1, reward: { type: 'ITEM', material: 'apple', amount: 2 } }).ok, true);
