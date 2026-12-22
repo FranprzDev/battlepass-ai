@@ -42,7 +42,9 @@ function requireSeasonId(ws: Workspace, seasonId?: string): string {
 
 function ensureSeq(doc: Document, path: (string | number)[]): YAMLSeq {
   if (!isSeq(doc.getIn(path))) {
-    doc.setIn(path, []);
+    // createNode([]) builds a real YAMLSeq; a plain [] is stored as a JS array,
+    // which has no items/add and breaks the first write to an empty list.
+    doc.setIn(path, doc.createNode([]));
   }
   return doc.getIn(path) as YAMLSeq;
 }
